@@ -28,9 +28,9 @@ Par défaut, votre liste de courses, vos vignettes photo et vos articles habitue
 
 Uniquement si vous choisissez d'activer ou de rejoindre un **Foyer** partagé :
 
-- Les articles de la liste partagée et leurs vignettes photo compressées sont stockés sur un serveur **Cloudflare** (Workers + D1).
-- Ces données sont rattachées uniquement au **code aléatoire du Foyer** et non à votre identité (ni nom légal, ni adresse e-mail, ni numéro de téléphone).
-- Vous pouvez demander la suppression complète d'un Foyer à tout moment en écrivant au support avec votre code Foyer.
+- Les articles de la liste partagée et leurs vignettes photo compressées sont synchronisés via l'infrastructure **Apple iCloud / CloudKit** (base publique de l'application).
+- Ces données sont rattachées uniquement au **code aléatoire du Foyer** et non à votre identité (aucun compte applicatif, ni publicité, ni tracking).
+- Vous pouvez quitter le Foyer à tout moment dans l'app ou demander la suppression complète d'un Foyer en écrivant au support avec votre code Foyer.
 
 ## 5. Achats intégrés et abonnements
 
