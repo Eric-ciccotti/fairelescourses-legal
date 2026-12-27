@@ -3,39 +3,171 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Remplacer <APP_ID> par l'identifiant numérique App Store Connect dès la création de la fiche -->
+  <!-- <meta name="apple-itunes-app" content="app-id=<APP_ID>" /> -->
   <title>Rejoins le Foyer — Il manque quoi ?</title>
+  <link rel="icon" type="image/png" href="../assets/icon.png" />
   <style>
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"SF Pro Rounded",sans-serif; background:#FFF4DF; color:#1E293B; display:flex; min-height:100vh; align-items:center; justify-content:center; padding:24px; box-sizing:border-box; }
-    .card { background:#fff; border:3px solid #1E293B; border-radius:24px; box-shadow:0 6px 0 #1E293B; max-width:400px; width:100%; padding:28px 24px; text-align:center; }
-    .emoji { font-size:52px; margin:0 0 8px; }
-    h1 { font-size:24px; margin:0 0 10px; font-weight:900; }
-    .code { display:inline-block; background:#F1F5F9; border:2px solid #1E293B; border-radius:14px; padding:10px 18px; font-size:28px; font-weight:900; letter-spacing:3px; color:#1CB0F6; margin:10px 0 20px; }
-    a.btn { display:block; text-decoration:none; font-weight:800; font-size:17px; padding:14px 18px; border-radius:16px; border:3px solid #1E293B; margin-top:12px; }
-    .primary { background:#58CC02; color:#fff; box-shadow:0 4px 0 #46A302; }
-    .secondary { background:#1CB0F6; color:#fff; box-shadow:0 4px 0 #1899D6; }
-    p { font-size:14px; color:#64748B; margin:8px 0 0; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Rounded", system-ui, sans-serif;
+      background: #FCFAF5;
+      color: #202334;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1.5px solid #E5E1D9;
+      border-radius: 26px;
+      box-shadow: 0 5px 0 #DAD5CB, 0 18px 36px rgba(32, 35, 52, 0.07);
+      max-width: 420px;
+      width: 100%;
+      padding: 30px 24px;
+      text-align: center;
+    }
+    .icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      border: 1.5px solid #E5E1D9;
+      box-shadow: 0 3px 0 #DAD5CB;
+      margin: 0 auto 14px;
+      display: block;
+    }
+    .pill {
+      display: inline-block;
+      background: rgba(88, 204, 2, 0.14);
+      color: #46A302;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 8px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    p {
+      font-size: 14.5px;
+      color: #6F7486;
+      font-weight: 600;
+      margin: 0 0 16px;
+      line-height: 1.45;
+    }
+    .code-wrap {
+      display: none;
+      margin: 12px 0 18px;
+    }
+    .code {
+      display: inline-block;
+      background: #F2F0EB;
+      border: 1.5px solid #E5E1D9;
+      border-radius: 16px;
+      padding: 12px 20px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #1592CC;
+      user-select: all;
+      font-variant-numeric: tabular-nums;
+    }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      background: #FFF3C9;
+      color: #775000;
+      border: 1px solid rgba(221, 166, 0, 0.45);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    a.btn {
+      display: block;
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      margin-top: 12px;
+      color: #FFFFFF;
+    }
+    .primary { background: #58CC02; box-shadow: 0 4px 0 #46A302; }
+    .secondary { background: #1CB0F6; box-shadow: 0 4px 0 #1592CC; }
+    .foot {
+      margin-top: 18px;
+      font-size: 12.5px;
+      color: #6F7486;
+      font-weight: 700;
+    }
+    .foot a { color: #1592CC; text-decoration: none; }
   </style>
 </head>
 <body>
   <div class="card">
-    <div class="emoji">🏡🛒</div>
+    <img class="icon" src="../assets/icon.png" alt="Il manque quoi ?" />
+    <div class="pill">Gratuit pour rejoindre</div>
     <h1 id="title">Rejoins le Foyer</h1>
-    <p>Liste de courses et photos partagées en direct via iCloud, sans compte.</p>
-    <div class="code" id="code-box">----</div>
+    <p>Liste de courses et photos partagées en direct via Apple iCloud, sans aucun compte à créer.</p>
+
+    <div class="code-wrap" id="code-wrap">
+      <div class="code" id="code-box">----</div>
+      <br />
+      <button type="button" class="copy-btn" id="copy-btn">📋 Copier le code</button>
+    </div>
+
     <a class="btn primary" id="open-app" href="fairelescourses://join/">Ouvrir dans Il manque ?</a>
-    <a class="btn secondary" href="https://apps.apple.com/fr/search?term=il%20manque%20quoi">Télécharger sur l'App Store</a>
+    <a class="btn secondary" id="download-app" href="https://apps.apple.com/fr/search?term=il%20manque%20quoi">Télécharger sur l'App Store</a>
+
+    <div class="foot">
+      Déjà installé ? Appuie sur le bouton vert.<br />
+      <a href="../">Découvrir l'app</a> · <a href="../support/">Support</a>
+    </div>
   </div>
   <script>
     (function () {
+      // Remplacer par l'URL directe https://apps.apple.com/fr/app/id<APP_ID> dès publication
+      var APP_STORE_URL = "https://apps.apple.com/fr/search?term=il%20manque%20quoi";
+      document.getElementById("download-app").href = APP_STORE_URL;
+
       var params = new URLSearchParams(window.location.search);
       var raw = (params.get("code") || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
       if (raw.length === 8) {
         var pretty = raw.slice(0, 4) + "-" + raw.slice(4);
         document.getElementById("title").textContent = "Rejoins le Foyer " + pretty;
         document.getElementById("code-box").textContent = pretty;
+        document.getElementById("code-wrap").style.display = "block";
         document.getElementById("open-app").href = "fairelescourses://join/" + raw;
-      } else {
-        document.getElementById("code-box").style.display = "none";
+
+        var copyBtn = document.getElementById("copy-btn");
+        copyBtn.addEventListener("click", function () {
+          var done = function () {
+            copyBtn.textContent = "✓ Code copié !";
+            setTimeout(function () { copyBtn.textContent = "📋 Copier le code"; }, 2200);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(pretty).then(done).catch(done);
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = pretty;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+            done();
+          }
+        });
       }
     })();
   </script>
